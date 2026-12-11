@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PokeBot X Thread</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<style>
+:root { --bg: #ffffff; --fg: #0f1419; --muted: #536471; --border: #eff3f4; --line: #cfd9de; --card: #f7f9f9; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #000000; --fg: #e7e9ea; --muted: #71767b; --border: #2f3336; --line: #333639; --card: #16181c; } }
+:root[data-theme="dark"] { --bg: #000000; --fg: #e7e9ea; --muted: #71767b; --border: #2f3336; --line: #333639; --card: #16181c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 15px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow-x: hidden; }
+.thread { max-width: 600px; margin: 0 auto; padding: 12px 16px 48px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); min-height: 100vh; }
+.post { display: flex; gap: 12px; }
+.rail { flex: 0 0 40px; display: flex; flex-direction: column; align-items: center; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--card); border: 1px solid var(--border); }
+.line { flex: 1; width: 2px; background: var(--line); margin: 4px 0; }
+.post.last .line { display: none; }
+.body { flex: 1; min-width: 0; padding-bottom: 20px; }
+.head { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name { font-weight: 700; }
+.handle { color: var(--muted); }
+.text { margin: 2px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.media { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #000; }
+.media video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.card { display: block; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; }
+.card img { display: block; width: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; }
+.card-meta { display: block; padding: 10px 12px; border-top: 1px solid var(--border); }
+.card-domain { display: block; color: var(--muted); font-size: 14px; }
+.card-title { display: block; font-size: 15px; }
+.card:hover .card-meta { background: var(--card); }
+</style>
+</head>
+<body>
+<main class="thread">
+<article class="post">
+<div class="rail"><img class="avatar" src="../favicon.png" alt=""><span class="line"></span></div>
+<div class="body">
+<div class="head"><span class="name">PokeBot</span> <span class="handle">@handle</span></div>
+<p class="text">As infants, we explore objects in the world through many pokes and nudges. Can we teach robots about our world through the same pokes? Introducing PokeBot, a real2sim framework built to bridge the missing interaction physics in vision-based real2sim, one poke at a time. All it takes is a $20 force probe and a phone clip of you poking things around the house.</p>
+<div class="media"><video controls playsinline preload="metadata" poster="media/t1.jpg"><source src="media/t1.mp4" type="video/mp4"></video></div>
+</div>
+</article>
+<article class="post">
+<div class="rail"><img class="avatar" src="../favicon.png" alt=""><span class="line"></span></div>
+<div class="body">
+<div class="head"><span class="name">PokeBot</span> <span class="handle">@handle</span></div>
+<p class="text">PokeBot starts with a 3d-printed force probe we built that houses a load cell for reading forces from pokes. Using a phone/tablet with LiDAR, you can capture yourself poking on a household object: box, cabinet door, or computer monitor.</p>
+<div class="media"><video controls playsinline preload="metadata" poster="media/t2.jpg"><source src="media/t2.mp4" type="video/mp4"></video></div>
+</div>
+</article>
+<article class="post">
+<div class="rail"><img class="avatar" src="../favicon.png" alt=""><span class="line"></span></div>
+<div class="body">
+<div class="head"><span class="name">PokeBot</span> <span class="handle">@handle</span></div>
+<p class="text">We then create digital twins of these objects in the simulator and fit parameters including contact friction, object mass, and inertia using the probe interaction data.</p>
+<div class="media"><video controls playsinline preload="metadata" poster="media/t3.jpg"><source src="media/t3.mp4" type="video/mp4"></video></div>
+</div>
+</article>
+<article class="post">
+<div class="rail"><img class="avatar" src="../favicon.png" alt=""><span class="line"></span></div>
+<div class="body">
+<div class="head"><span class="name">PokeBot</span> <span class="handle">@handle</span></div>
+<p class="text">How well do PokeBot assets predict held-out real world interactions? Compared to popular real2sim methods using inferred physical parameters outputted from VLMs, PokeBot reduces held-out interaction motion prediction error by 58–72% on everyday objects.</p>
+<div class="media"><video controls playsinline preload="metadata" poster="media/t4.jpg"><source src="media/t4.mp4" type="video/mp4"></video></div>
+</div>
+</article>
+<article class="post">
+<div class="rail"><img class="avatar" src="../favicon.png" alt=""><span class="line"></span></div>
+<div class="body">
+<div class="head"><span class="name">PokeBot</span> <span class="handle">@handle</span></div>
+<p class="text">Do PokeBot simulation assets help in real robot tasks? We plan forces for tasks in simulation on PokeBot assets, then run them on real robots. A learned policy that never moves a heavy box or monitor on its own succeeds in 8 of 10 runs once we add the PokeBot-planned push force.</p>
+<div class="media"><video controls playsinline preload="metadata" poster="media/t5.jpg"><source src="media/t5.mp4" type="video/mp4"></video></div>
+</div>
+</article>
+<article class="post">
+<div class="rail"><img class="avatar" src="../favicon.png" alt=""><span class="line"></span></div>
+<div class="body">
+<div class="head"><span class="name">PokeBot</span> <span class="handle">@handle</span></div>
+<p class="text">Home robots also need to know what forces are not safe. We find that VLMs are overly cautious when setting the force limit for tasks like opening a door or pushing a large box. With force limits from the PokeBot digital twins of these objects, our home robot finished these tasks with confidence.</p>
+<div class="media"><video controls playsinline preload="metadata" poster="media/t6.jpg"><source src="media/t6.mp4" type="video/mp4"></video></div>
+</div>
+</article>
+<article class="post last">
+<div class="rail"><img class="avatar" src="../favicon.png" alt=""><span class="line"></span></div>
+<div class="body">
+<div class="head"><span class="name">PokeBot</span> <span class="handle">@handle</span></div>
+<p class="text">Poke. Don’t Guess</p>
+<a class="card" href="https://poke-it-bot.github.io/"><img src="media/card.jpg" alt="" loading="lazy"><span class="card-meta"><span class="card-domain">poke-it-bot.github.io</span><span class="card-title">PokeBot: Physics-Ready Digital Twins from a Phone and a Poke</span></span></a>
+</div>
+</article>
+</main>
+</body>
+</html>
